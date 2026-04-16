@@ -1,163 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GrowFast App</title>
 
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui;}
-body{background:black;color:white;overflow:hidden;}
+        remote-https
+fatal: remote helper 'htpps' aborted session
 
-.app{
-  height:100vh;
-  overflow-y:scroll;
-  scroll-snap-type:y mandatory;
-}
+theon@DESKTOP-BAV6T7S MINGW64 ~/Desktop/social_media (main)
+$ git push -u origin main
+git: 'remote-htpps' is not a git command. See 'git --help'.
 
-/* screens */
-.section{
-  height:100vh;
-  scroll-snap-align:start;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  flex-direction:column;
-  position:relative;
-  padding:20px;
-}
+The most similar command is
+        remote-https
+fatal: remote helper 'htpps' aborted session
 
-h1{font-size:30px;text-align:center;}
-p{text-align:center;opacity:0.8;margin-top:10px}
+theon@DESKTOP-BAV6T7S MINGW64 ~/Desktop/social_media (main)
+$ git push -u origin main
+git: 'remote-htpps' is not a git command. See 'git --help'.
 
-/* buttons */
-.btn{
-  padding:14px;
-  width:200px;
-  margin:8px;
-  border:none;
-  border-radius:12px;
-  background:#22c55e;
-  color:white;
-  font-size:16px;
-}
+The most similar command is
+        remote-https
+fatal: remote helper 'htpps' aborted session
 
-.btn.secondary{background:#3b82f6;}
-.btn.dark{background:#444;}
-
-/* floating */
-.actions{
-  position:absolute;
-  right:10px;
-  bottom:120px;
-  display:flex;
-  flex-direction:column;
-}
-.actions button{
-  width:55px;
-  height:55px;
-  border-radius:50%;
-  border:none;
-  margin:6px;
-  background:rgba(255,255,255,0.1);
-  color:white;
-}
-
-/* modal */
-.modal{
-  position:fixed;
-  width:100%;
-  height:100%;
-  background:rgba(0,0,0,0.85);
-  display:none;
-  justify-content:center;
-  align-items:center;
-}
-
-.modal-content{
-  background:#111;
-  padding:25px;
-  border-radius:20px;
-  text-align:center;
-  width:90%;
-  max-width:340px;
-}
-</style>
-</head>
-
-<body>
-
-<div class="app">
-
-<!-- HOME -->
-<div class="section">
-
-  <h1>🚀 Grow Your Account</h1>
-  <p>2,000 Followers = 500 RWF</p>
-
-  <button class="btn" onclick="startFlow()">Start Now</button>
-  <button class="btn secondary" onclick="openPay()">Pay Now</button>
-
-  <div class="actions">
-    <button onclick="openPay()">💳</button>
-  </div>
-
-</div>
-
-<!-- SECOND -->
-<div class="section">
-  <h1>⚡ Fast Growth System</h1>
-  <p>Real delivery system</p>
-  <button class="btn" onclick="openPay()">Continue</button>
-</div>
-
-</div>
-
-<!-- PAYMENT MODAL -->
-<div id="payModal" class="modal">
-  <div class="modal-content">
-    <h2>Choose Network</h2>
-
-    <button class="btn" onclick="mtn()">MTN MoMo</button>
-    <button class="btn" onclick="airtel()">Airtel Money</button>
-
-    <button class="btn secondary" onclick="openForm()">I Have Paid</button>
-    <button class="btn dark" onclick="closePay()">Cancel</button>
-  </div>
-</div>
-
-<script>
-
-/* OPEN PAYMENT */
-function openPay(){
-  document.getElementById("payModal").style.display="flex";
-}
-
-function closePay(){
-  document.getElementById("payModal").style.display="none";
-}
-
-/* START FLOW FIX (THIS WAS MISSING BEFORE) */
-function startFlow(){
-  openPay(); // IMPORTANT FIX: Start Now now opens payment immediately
-}
-
-/* USSD (CORRECT: opens dialer with code filled, NOT auto dial) */
-function mtn(){
-  window.location.href = "tel:*182*1*1*0798809775%23";
-}
-
-function airtel(){
-  window.location.href = "tel:*182*1*2*0798809775%23";
-}
-
-/* JOTFORM */
-function openForm(){
-  window.open("https://form.jotform.com/260981268308060","_blank");
-  alert("⏳ Submit your details in the form. We will process your order.");
-}
-
-</script>
-
-</body>
-</html>
+theon@DESKTOP-BAV6T7S MINGW64 ~/Desktop/social_media (main)
+$
