@@ -1,22 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Boost App</title>
 
-        remote-https
-fatal: remote helper 'htpps' aborted session
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui;}
 
-theon@DESKTOP-BAV6T7S MINGW64 ~/Desktop/social_media (main)
-$ git push -u origin main
-git: 'remote-htpps' is not a git command. See 'git --help'.
+body{
+  background:#000;
+  color:white;
+}
 
-The most similar command is
-        remote-https
-fatal: remote helper 'htpps' aborted session
+.container{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  padding:20px;
+  text-align:center;
+}
 
-theon@DESKTOP-BAV6T7S MINGW64 ~/Desktop/social_media (main)
-$ git push -u origin main
-git: 'remote-htpps' is not a git command. See 'git --help'.
+h1{font-size:28px;margin-bottom:10px;}
 
-The most similar command is
-        remote-https
-fatal: remote helper 'htpps' aborted session
+p{opacity:0.8;margin-bottom:20px;}
 
-theon@DESKTOP-BAV6T7S MINGW64 ~/Desktop/social_media (main)
-$
+.btn{
+  width:220px;
+  padding:14px;
+  margin:8px;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  background:#22c55e;
+  color:white;
+  cursor:pointer;
+}
+
+.btn.blue{background:#3b82f6;}
+.btn.gray{background:#444;}
+
+.modal{
+  position:fixed;
+  top:0;left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.85);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+
+.box{
+  background:#111;
+  padding:25px;
+  border-radius:15px;
+  width:90%;
+  max-width:350px;
+  text-align:center;
+}
+
+.loader{
+  border:4px solid #22c55e;
+  border-top:4px solid transparent;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+  margin:15px auto;
+}
+
+@keyframes spin{
+  100%{transform:rotate(360deg);}
+}
+</style>
+
+</head>
+<body>
+
+<!-- MAIN PAGE -->
+<div class="container">
+  <h1>🚀 Social Media Boost</h1>
+  <p>Get followers fast (2,000 = 500 RWF)</p>
+
+  <button class="btn" onclick="start()">Start Now</button>
+  <button class="btn blue" onclick="openPay()">Pay Now</button>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div id="payModal" class="modal">
+  <div class="box">
+    <h2>Select Network</h2>
+
+    <button class="btn" onclick="mtn()">MTN MoMo</button>
+    <button class="btn blue" onclick="airtel()">Airtel Money</button>
+
+    <button class="btn gray" onclick="openForm()">I Have Paid</button>
+    <button class="btn gray" onclick="closePay()">Close</button>
+  </div>
+</div>
+
+<!-- STATUS MODAL -->
+<div id="statusModal" class="modal">
+  <div class="box">
+    <h2 id="statusText">⏳ Processing...</h2>
+    <div class="loader"></div>
+    <p id="statusMsg">Please wait</p>
+  </div>
+</div>
+
+<script>
+
+/* OPEN PAYMENT */
+function openPay(){
+  document.getElementById("payModal").style.display="flex";
+}
+
+/* CLOSE PAYMENT */
+function closePay(){
+  document.getElementById("payModal").style.display="none";
+}
+
+/* START FLOW */
+function start(){
+  openPay();
+}
+
+/* MTN USSD */
+function mtn(){
+  window.location.href="tel:*182*1*1*0798809775%23";
+}
+
+/* AIRTEL USSD */
+function airtel(){
+  window.location.href="tel:*182*1*2*0798809775%23";
+}
+
+/* FORM + STATUS */
+function openForm(){
+  window.open("https://form.jotform.com/260981268308060","_blank");
+
+  document.getElementById("payModal").style.display="none";
+  document.getElementById("statusModal").style.display="flex";
+
+  document.getElementById("statusText").innerText="⏳ Pending...";
+  document.getElementById("statusMsg").innerText="Waiting confirmation";
+
+  setTimeout(()=>{
+    document.getElementById("statusText").innerText="⚙️ Processing...";
+    document.getElementById("statusMsg").innerText="Verifying payment";
+  },2000);
+
+  setTimeout(()=>{
+    document.getElementById("statusText").innerText="✅ Completed";
+    document.getElementById("statusMsg").innerText="Your request is accepted";
+  },5000);
+}
+
+</script>
+
+</body>
+</html>
